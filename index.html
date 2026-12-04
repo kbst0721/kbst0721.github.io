@@ -708,16 +708,6 @@ body.lang-fading [data-i18n], body.lang-fading [data-i18n-html], body.lang-fadin
   transition: color .35s var(--ease);
 }
 .footer-socials a:hover .arr, .footer-socials a:focus-visible .arr { color: rgba(255,255,255,.85); }
-.footer-mail {
-  font-weight: 400; font-size: .85rem; letter-spacing: .04em;
-  color: rgba(235,240,252,.6);
-  text-decoration: none;
-  padding-bottom: 2px;
-  border-bottom: 1px solid rgba(255,255,255,.16);
-  transition: color .35s var(--ease), border-color .35s var(--ease);
-}
-.footer-mail:hover, .footer-mail:focus-visible { color: #fff; border-color: rgba(255,255,255,.55); }
-.footer-mail:focus-visible { outline: 2px solid var(--pastel-blue); outline-offset: 4px; }
 .footer-copy {
   font-family: var(--font-base); font-weight: 400;
   font-size: .72rem; letter-spacing: .2em;
@@ -750,8 +740,7 @@ body.lang-fading [data-i18n], body.lang-fading [data-i18n-html], body.lang-fadin
 .footer-mark:hover { color: rgba(255,255,255,.07); }
 @media (max-width: 768px) {
   .footer { padding-top: clamp(36px, 6vh, 60px); }
-  .footer-mail { font-size: .78rem; }
-  .footer-copy { font-size: .64rem; letter-spacing: .16em; }
+    .footer-copy { font-size: .64rem; letter-spacing: .16em; }
 }
 
 /* Small screens: the language switch docks into the header bar, and About
@@ -784,13 +773,15 @@ body.lang-fading [data-i18n], body.lang-fading [data-i18n-html], body.lang-fadin
   .app-list { margin-top: 36px; }
   .app-row { padding: 22px 0; gap: 16px; }
 }
+
+
 </style>
 </head>
 <body>
 
 <div class="topbar">
 <a class="header" href="#top" aria-label="kbst0721 ホーム">
-  <img class="icon" src="images/icon.png" alt="" aria-hidden="true">
+  <img class="icon" src="images/icon.png" alt="" width="24" height="24" aria-hidden="true">
   <span>kbst0721</span>
 </a>
 
@@ -889,6 +880,14 @@ body.lang-fading [data-i18n], body.lang-fading [data-i18n-html], body.lang-fadin
           <span class="link-text">
             <span class="link-name">ActiveTK</span>
             <span class="link-desc" data-i18n="linkDesc3">とにかくめっちゃすごい人。すごく尊敬してます</span>
+          </span>
+          <span class="link-arr" aria-hidden="true">&#8599;</span>
+        </a>
+        <a class="link-item" href="https://donneko.net" target="_blank" rel="noopener noreferrer">
+          <img class="link-icon" src="images/donneko.png" alt="" width="46" height="46" loading="lazy" onerror="this.style.display='none'">
+          <span class="link-text">
+            <span class="link-name">丼猫のホームページ</span>
+            <span class="link-desc" data-i18n="linkDesc4">個人開発の作品や日々の活動など</span>
           </span>
           <span class="link-arr" aria-hidden="true">&#8599;</span>
         </a>
@@ -1204,7 +1203,7 @@ window.addEventListener("scroll", function () { var s = document.querySelector("
     }).join("");
   }
 
-  list.innerHTML = '<p class="app-note">読み込み中…</p>';
+  list.innerHTML = '<p class="app-note">' + (lang() === "en" ? "Loading…" : "読み込み中…") + '</p>';
   fetch("apps.json", { cache: "no-store" }).then(function (r) {
     if (!r.ok) throw new Error("bad response");
     return r.json();
@@ -1214,7 +1213,7 @@ window.addEventListener("scroll", function () { var s = document.querySelector("
     }).slice(0, 3);
     render();
   }).catch(function () {
-    list.innerHTML = '<p class="app-note">読み込めませんでした。</p>';
+    list.innerHTML = '<p class="app-note">' + (lang() === "en" ? "Could not load." : "読み込めませんでした。") + '</p>';
   });
   window.addEventListener("langchange", render);
 })();
@@ -1319,10 +1318,10 @@ window.addEventListener("scroll", function () { var s = document.querySelector("
     jp: {
       linksSub: "相互リンク",
       appsSub: "アプリ",
-      appOpen: "開く",
       linkDesc1: "中学生の趣味程度の自宅鯖",
       linkDesc2: "AIを使って色々開発などをしているKimSeekをつくった人です。",
       linkDesc3: "とにかくめっちゃすごい人。すごく尊敬してます",
+      linkDesc4: "個人開発の作品や日々の活動など",
       linkOpen: "相互リンク募集中",
       linkOpenDesc: "応募はXのDMまで。",
       sub: "自己紹介",
@@ -1334,10 +1333,10 @@ window.addEventListener("scroll", function () { var s = document.querySelector("
     en: {
       linksSub: "Mutual links",
       appsSub: "Apps",
-      appOpen: "Open",
       linkDesc1: "A middle schooler's home server, run just as a hobby.",
       linkDesc2: "The creator of KimSeek, developing all sorts of things with AI.",
       linkDesc3: "Honestly, an amazing person. I respect him a lot.",
+      linkDesc4: "Personal development projects and daily activities.",
       linkOpen: "Open to mutual links",
       linkOpenDesc: "Apply via DM on X.",
       sub: "Introduction",
