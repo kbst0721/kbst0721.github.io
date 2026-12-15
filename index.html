@@ -40,7 +40,7 @@
     <meta name="twitter:image:alt" content="A sunrise over the sea drawn in tiny halftone dots: an island with a small forest silhouetted against the light, with kbst0721 in white dot letters at the center" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=M+PLUS+1:wght@400;500;700&display=swap" rel="stylesheet" />
     <style>
       /* マットな紙と、マットな夜。どちらも純白・純黒にはしない */
       :root {
@@ -497,13 +497,110 @@
         font-size: 12.5px;
         letter-spacing: 0;
       }
+    
+      /* ---- 日本語切り替え: 最初のJP/ENスイッチの作り ---- */
+      /* ガラスのつまみがJPとENのあいだを滑る。文字はGeist、静かに、でもわかる */
+      .lang-switch {
+        position: fixed;
+        top: calc(14px + env(safe-area-inset-top, 0px));
+        right: calc(14px + env(safe-area-inset-right, 0px));
+        z-index: 90;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 0 4px;
+        border: 0;
+        background: none;
+      }
+      .lang-thumb {
+        position: absolute;
+        top: 4px; bottom: 4px; left: 4px;
+        width: 44px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--ink) 9%, transparent);
+        border: 1px solid var(--line);
+        transform: translateX(0);
+        pointer-events: none;
+      }
+      .lang-switch.anim .lang-thumb { transition: transform .5s cubic-bezier(.3, 1.2, .3, 1); }
+      .lang-switch.is-ja .lang-thumb { transform: translateX(46px); }
+      .lang-opt {
+        position: relative;
+        z-index: 1;
+        width: 44px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        font-family: "Geist", -apple-system, "Helvetica Neue", sans-serif;
+        font-size: 12.5px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-indent: 0.08em;
+        color: var(--ink-3);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: color .35s ease;
+      }
+      .lang-opt:hover { color: var(--ink); }
+      .lang-opt.is-active { color: var(--ink); font-weight: 600; }
+      .lang-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      @media (max-width: 560px) {
+        .lang-switch {
+          top: calc(10px + env(safe-area-inset-top, 0px));
+          right: calc(10px + env(safe-area-inset-right, 0px));
+        }
+      }
+      @media (prefers-reduced-motion: reduce) { .lang-switch.anim .lang-thumb { transition: none; } }
+      /* 見出しは英語のまま、小さく日本語を添える */
+      h2 .ja-sub {
+        display: none;
+        margin-left: 12px;
+        font-family: "M PLUS 1", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-3);
+        letter-spacing: 0.12em;
+      }
+      html[lang="ja"] h2 .ja-sub { display: inline; }
+      /* 日本語の字間と行間 */
+      html[lang="ja"] body {
+        font-family: "Geist", "M PLUS 1", "Hiragino Kaku Gothic ProN", sans-serif;
+      }
+      html[lang="ja"] .intro.prose { line-height: 1.95; letter-spacing: 0.02em; }
+      html[lang="ja"] .intro p { line-height: 1.95; letter-spacing: 0.02em; }
+      html[lang="ja"] .intro .lead { line-height: 1.5; letter-spacing: 0.01em; }
+      html[lang="ja"] .project p { line-height: 1.9; letter-spacing: 0.02em; }
+      html[lang="ja"] .friend p { line-height: 1.9; letter-spacing: 0.02em; }
+      html[lang="ja"] .project .tag { font-family: "M PLUS 1", "Geist", sans-serif; letter-spacing: 0.02em; }
+      .intro-ja { display: none; }
+      html[lang="ja"] .intro-ja { display: block; }
+      html[lang="ja"] .intro-en { display: none; }
     </style>
+  
+    <script>
+      /* 言語を描画前に決める。保存があればそれ、なければブラウザの言語 */
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("kbst0721-lang"); } catch (e) {}
+        var lang = saved === "ja" || saved === "en" ? saved
+          : (navigator.language || "").toLowerCase().indexOf("ja") === 0 ? "ja" : "en";
+        document.documentElement.setAttribute("lang", lang);
+      })();
+    </script>
   </head>
   <body>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.2A8.5 8.5 0 1 1 9.8 3.6a7 7 0 0 0 10.6 10.6Z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3.2v2.6M12 18.2v2.6M3.2 12h2.6M18.2 12h2.6M5.8 5.8l1.8 1.8M16.4 16.4l1.8 1.8M18.2 5.8l-1.8 1.8M7.6 16.4l-1.8 1.8"/></svg>
     </button>
+    <div class="lang-switch" id="lang-switch" role="group" aria-label="Language / 言語"><span class="lang-thumb" aria-hidden="true"></span><button type="button" class="lang-opt" data-lang-opt="en" aria-pressed="false">EN</button><button type="button" class="lang-opt" data-lang-opt="ja" aria-pressed="false">JP</button></div>
+
 
     <!-- 水。Three.js のシェーダーがこの中に描く -->
     <div class="water-flow" id="water-flow" aria-hidden="true"></div>
@@ -519,7 +616,7 @@
         <div class="name">Satoru Kobayashi</div>
       </div>
 
-      <div class="intro prose">
+      <div class="intro prose intro-en">
         <p>
           Hi, I&rsquo;m kbst0721 &mdash; a 15-year-old middle school student in
           Japan who spends most of my free time tinkering with my Mac, learning
@@ -529,9 +626,7 @@
         <p>
           At the moment I&rsquo;m building
           <a class="ilink" href="pigeon.html"><img class="ic" src="images/pigeon.png" alt="" width="256" height="256" />Pigeon</a>,
-          a service for sharing notes and handouts with my classmates, and
-          Wasabi,
-          a Mac archive tool that keeps symbolic links intact. Further out, I
+          a service for sharing notes and handouts with my classmates. Further out, I
           dream of building
           <a class="ilink" href="dawn.html"><svg class="ic ic-plain ic-dawn" viewBox="-866 -983 1732 1966" aria-hidden="true"><defs><linearGradient id="dawn-sky" x1="0" y1="-1000" x2="0" y2="1000" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8FA3E8"/><stop offset="0.28" stop-color="#A9A8F0"/><stop offset="0.52" stop-color="#CDB4F2"/><stop offset="0.72" stop-color="#F2B8D0"/><stop offset="0.88" stop-color="#FFC9B0"/><stop offset="1" stop-color="#FFE3C2"/></linearGradient><linearGradient id="dawn-sun" x1="0" y1="0" x2="0" y2="1000" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF8D6"/><stop offset="0.25" stop-color="#FFED9E"/><stop offset="0.5" stop-color="#FFD194"/><stop offset="0.75" stop-color="#FFB08A"/><stop offset="1" stop-color="#FF9D8A"/></linearGradient><clipPath id="dawn-hex"><polygon points="0,-983 866,-491 866,491 0,983 -866,491 -866,-491"/></clipPath></defs><polygon points="0,-983 866,-491 866,491 0,983 -866,491 -866,-491" fill="url(#dawn-sky)"/><g clip-path="url(#dawn-hex)"><circle cx="0" cy="1000" r="1000" fill="url(#dawn-sun)"/></g></svg>Dawn</a>
           &mdash; an IDE for making apps for every platform, right from a Mac.
@@ -544,28 +639,21 @@
         </p>
       </div>
 
+      
+      <div class="intro prose intro-ja" lang="ja">
+        <p>こんにちは。僕はMacをいじくり回してる15歳男子中学生です。小学生の時まっしろっていうコミュニティにいた。Swiftを勉強中。スマホはiPhone17。どうぞよろしく。</p>
+      </div>
+
       <section id="projects">
         <h2>Projects</h2>
         <div class="projects">
           <div class="project">
             <div class="head"><span class="name"><a href="pigeon.html">Pigeon <span class="arr">&#8594;</span></a></span><span class="tag">Web · Beta</span></div>
-            <p>A note and handout sharing service for classmates, passed around within the same school year.</p>
+            <p>It&rsquo;s the night before a test and you want that one person&rsquo;s study handout. Or you were absent and your notebook is blank, but asking feels awkward. Pigeon is a note and handout sharing tool for our school year, built to fill that gap.</p>
           </div>
           <div class="project">
             <div class="head"><span class="name"><a href="dawn.html">Dawn <span class="arr">&#8594;</span></a></span><span class="tag">In concept</span></div>
-            <p>A dream IDE for building apps for every platform from a Mac. Nothing that feels like an emulator.</p>
-          </div>
-          <div class="project">
-            <div class="head"><span class="name">Basalt</span><span class="tag">Swift · In progress</span></div>
-            <p>An offline vulnerability library for macOS, rebuilt natively in SwiftUI.</p>
-          </div>
-          <div class="project">
-            <div class="head"><span class="name">Yatai</span><span class="tag">Swift</span></div>
-            <p>A serverless register for festival stalls. Local Wi-Fi sync only, cash only.</p>
-          </div>
-          <div class="project">
-            <div class="head"><span class="name">Wasabi</span><span class="tag">macOS</span></div>
-            <p>An archive tool that compresses and extracts without breaking symbolic links.</p>
+            <p>I hope to release it around university: an IDE and ADE for building for every platform from a Mac. A dream, basically.</p>
           </div>
         </div>
       </section>
@@ -1929,263 +2017,179 @@
         }
         reflect();
 
-        /* ---------- 水シェーダー ---------- */
-        var VERT = [
-          "varying vec2 vUv;",
-          "void main() {",
-          "  vUv = uv;",
-          "  gl_Position = vec4(position.xy, 0.0, 1.0);",
-          "}"
-        ].join("\n");
-
-        var FRAG = [
-          "precision highp float;",
-          "varying vec2 vUv;",
-          "uniform float uTime;   // 秒",
-          "uniform float uLevel;  // 水面の基準位置 (uv.y, 上=1)",
-          "uniform float uSlope;  // 水面の傾き (+で左が高い)",
-          "uniform float uNight;  // 0: 水色の水 / 1: 夜色に満ちた水",
-          "uniform float uAlpha;  // 全体の不透明度",
-          "uniform float uAspect;",
-          "",
-          "vec3 srgb(vec3 c) { return pow(c, vec3(2.2)); }",
-          "float hash(vec2 p) {",
-          "  p = fract(p * vec2(123.34, 456.21));",
-          "  p += dot(p, p + 45.32);",
-          "  return fract(p.x * p.y);",
-          "}",
-          "",
-          "void main() {",
-          "  vec2 uv = vUv;",
-          "  float t = uTime;",
-          "",
-          "  /* 水面。ごく緩やかなうねりと、左からの傾きだけ */",
-          "  float wave = sin(uv.x * uAspect * 5.5 - t * 1.1) * 0.0045",
-          "             + sin(uv.x * uAspect * 11.0 + t * 1.6) * 0.0022;",
-          "  float surface = uLevel + wave + (0.5 - uv.x) * 0.014 * uSlope;",
-          "  float below = surface - uv.y;          // 水面より下で正",
-          "  float depth = clamp(below * 1.3, 0.0, 1.0);",
-          "  float cover = smoothstep(-0.006, 0.006, below);",
-          "",
-          "  /* 水の色。浅い所は淡く、深い所は少しだけ濃く */",
-          "  vec3 shallow = srgb(vec3(0.72, 0.88, 0.94));",
-          "  vec3 deep    = srgb(vec3(0.30, 0.58, 0.78));",
-          "  vec3 col = mix(shallow, deep, smoothstep(0.0, 1.0, depth));",
-          "  float alpha = cover * mix(0.42, 0.80, depth);",
-          "",
-          "  /* 満ちてくると、深い所から夜色に沈んでいく */",
-          "  vec3 nightTop = srgb(vec3(0.055, 0.075, 0.125));",
-          "  vec3 nightBg  = vec3(0.0080, 0.0080, 0.0070);  // ダーク背景そのもの",
-          "  vec3 nightCol = mix(nightTop, nightBg, smoothstep(0.0, 0.7, depth));",
-          "  float nightMix = clamp(uNight * 1.35 - (1.0 - depth) * 0.35, 0.0, 1.0);",
-          "  col = mix(col, nightCol, nightMix);",
-          "  alpha = mix(alpha, cover, uNight);",
-          "",
-          "  /* 水面の縁に、薄い光の線 */",
-          "  float rim = exp(-abs(below) / 0.0032);",
-          "  vec3 rimCol = mix(srgb(vec3(0.95, 0.99, 1.0)),",
-          "                    srgb(vec3(0.62, 0.72, 0.88)), uNight);",
-          "  col = mix(col, rimCol, rim * 0.45);",
-          "  alpha = max(alpha, rim * 0.5);",
-          "",
-          "  /* ちょいノイズ */",
-          "  col += (hash(gl_FragCoord.xy) - 0.5) * 0.005;",
-          "",
-          "  gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0) * uAlpha * 0.995);",
-          "}"
-        ].join("\n");
-
-        var renderer = null, scene = null, camera = null, uniforms = null;
-        var glOK = false, glTried = false;
-
-        function initGL() {
-          if (glTried) return glOK;
-          glTried = true;
-          if (!window.THREE) { console.warn("water-flow: THREE missing"); return false; }
-          try {
-            renderer = new THREE.WebGLRenderer({
-              alpha: true, antialias: false, depth: false, stencil: false
-            });
-          } catch (e) { console.warn("water-flow: WebGL unavailable", e && e.message); return false; }
-          renderer.setClearColor(0x000000, 0);
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-          layer.appendChild(renderer.domElement);
-          scene = new THREE.Scene();
-          camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-          uniforms = {
-            uTime:   { value: 0 },
-            uLevel:  { value: 0 },
-            uSlope:  { value: 0 },
-            uNight:  { value: 0 },
-            uAlpha:  { value: 1 },
-            uAspect: { value: 1 }
-          };
-          var material = new THREE.ShaderMaterial({
-            vertexShader: VERT,
-            fragmentShader: FRAG,
-            uniforms: uniforms,
-            transparent: true,
-            depthTest: false,
-            depthWrite: false
-          });
-          scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material));
-          resizeGL();
-          glOK = true;
-          return true;
+        /* ---------- 切り替え: 上から崩れて、背景も上から替わる ----------
+           アニメーションは1回だけ。崩れる境目と背景の切り替わりが
+           同じ速度で上から下へ進む。積み重ならない。文字は . と :。 */
+        var canvas = document.createElement("canvas");
+        layer.appendChild(canvas);
+        var ctx = canvas.getContext("2d");
+        var CELL_W = 6, CELL_H = 9;
+        var vw = 0, vh = 0, cols = 0, rows = 0;
+        function hash(x, y) {
+          var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+          return n - Math.floor(n);
         }
-        function resizeGL() {
-          if (!renderer) return;
-          var w = window.innerWidth, h = Math.max(window.innerHeight, 1);
-          renderer.setSize(w, h);
-          uniforms.uAspect.value = w / h;
-        }
-        window.addEventListener("resize", function () {
-          if (journey) resizeGL();
-        });
-        /* 押す前に温めておく (シェーダーのコンパイルで引っかからないように) */
-        toggle.addEventListener("pointerenter", initGL);
-        toggle.addEventListener("pointerdown", initGL);
-
-        function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
         function lerp(a, b, t) { return a + (b - a) * t; }
-        /* すっと滑らかに。両端で静かに収まる */
-        function easeSmooth(p) {
-          var s = p * p * p * (p * (p * 6 - 15) + 10);
-          return lerp(p, s, 0.65);
+        function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+        function easeInOut(p) {
+          return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
         }
-        function smooth(a, b, v) {
-          var p = clamp01((v - a) / (b - a));
-          return p * p * (3 - 2 * p);
+        function resize() {
+          vw = window.innerWidth; vh = window.innerHeight;
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = vw * dpr; canvas.height = vh * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          cols = Math.ceil(vw / CELL_W); rows = Math.ceil(vh / CELL_H);
+        }
+        /* いま見えている画面をその場で取得する:
+           ヒーローのcanvasの画素と、文字の行の矩形から密度を作る */
+        function captureDensity(cols, rows, CELL_W, CELL_H, vw, vh) {
+          var grid = new Float32Array(cols * rows);
+          var view = document.querySelector(
+            "#view-home:not([hidden]), #view-pigeon:not([hidden]), " +
+            "#view-dawn:not([hidden]), #view-wasabi:not([hidden])");
+          var roots = [view, document.querySelector(".site-footer")];
+          roots.forEach(function (rootEl) {
+            if (!rootEl) return;
+            var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+            var node;
+            while ((node = walker.nextNode())) {
+              if (!node.textContent.trim()) continue;
+              /* 視覚的に隠れた文字は拾わない */
+              if (node.parentElement &&
+                  node.parentElement.closest(".visually-hidden")) continue;
+              var range = document.createRange();
+              range.selectNodeContents(node);
+              var rects = range.getClientRects();
+              for (var i = 0; i < rects.length; i++) {
+                var r = rects[i];
+                if (r.bottom < 0 || r.top > vh || r.width < 2 || r.height < 2) continue;
+                var x0 = Math.max(0, Math.floor(r.left / CELL_W));
+                var x1 = Math.min(cols - 1, Math.ceil(r.right / CELL_W));
+                var y0 = Math.max(0, Math.floor(r.top / CELL_H));
+                var y1 = Math.min(rows - 1, Math.ceil(r.bottom / CELL_H));
+                for (var cy = y0; cy <= y1; cy++)
+                  for (var cx = x0; cx <= x1; cx++)
+                    grid[cy * cols + cx] = Math.max(grid[cy * cols + cx], 0.85);
+              }
+            }
+          });
+          var hero = view ? view.querySelector("canvas") : null;
+          if (hero) {
+            var hr = hero.getBoundingClientRect();
+            if (hr.bottom > 0 && hr.top < vh) {
+              try {
+                var off = document.createElement("canvas");
+                off.width = cols; off.height = rows;
+                var octx = off.getContext("2d", { willReadFrequently: true });
+                octx.drawImage(hero, hr.left / CELL_W, hr.top / CELL_H,
+                               hr.width / CELL_W, hr.height / CELL_H);
+                var data = octx.getImageData(0, 0, cols, rows).data;
+                for (var j = 0; j < cols * rows; j++) {
+                  var lum = (data[j * 4] + data[j * 4 + 1] + data[j * 4 + 2]) / 765;
+                  if (data[j * 4 + 3] > 0)
+                    grid[j] = Math.max(grid[j], 0.25 + lum * 0.75);
+                }
+              } catch (e) { /* 取得できなければ文字だけ */ }
+            }
+          }
+          return grid;
         }
 
-        /* 水のいまの状態。途中で押されたら、ここから逆向きに動く */
-        var S = { level: 0, night: 0, slope: 0, alpha: 1 };
+        function hash(x, y) {
+          var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+          return n - Math.floor(n);
+        }
+        function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+        function easeInOut(p) {
+          return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        }
         var journey = null;
-
-        function syncUniforms(timeSec) {
-          uniforms.uTime.value = timeSec;
-          uniforms.uLevel.value = S.level;
-          uniforms.uSlope.value = S.slope;
-          uniforms.uNight.value = S.night;
-          uniforms.uAlpha.value = S.alpha;
-        }
-
-        function startJourney(target, wasFlowing) {
-          var toDark = target === "dark";
-          if (!wasFlowing) {
-            /* 静止状態から。ダークなら夜色で全面を覆った絵から始める
-               (背景と同色なので継ぎ目は見えない) */
-            S = toDark
-              ? { level: 0, night: 0, slope: 0, alpha: 1 }
-              : { level: 1.06, night: 1, slope: 0, alpha: 1 };
-          }
-          var from = { level: S.level, night: S.night,
-                       slope: S.slope, alpha: S.alpha };
-          var swapped = current() === target;
-          /* ライト化で、まだ全面を覆えていないときは先に覆い直す */
-          var coverMs = (!toDark && !swapped &&
-            (from.alpha < 0.99 || from.night < 0.99 || from.level < 1.03))
-            ? 420 : 0;
-          var range = Math.abs((toDark ? 1.06 : -0.06) - from.level) / 1.12;
-          journey = {
-            target: target,
-            start: performance.now(),
-            from: from,
-            swapped: swapped,
-            coverMs: coverMs,
-            moveMs: Math.max(900, (toDark ? 2600 : 2400) * range),
-            raf: 0
-          };
-          resizeGL();
-          layer.classList.add("active");
-          root.classList.add("water-covering");
-
-          if (!toDark && !swapped && coverMs === 0) {
-            /* 全面を夜色で覆った絵を先に描いてから、下のテーマを替える。
-               水位が下がっていき、上から光が戻ってくる */
-            syncUniforms(0);
-            renderer.render(scene, camera);
-            apply("light");
-            journey.swapped = true;
-          }
-          journey.raf = requestAnimationFrame(frame);
-        }
-
-        function finishJourney() {
-          if (journey && !journey.swapped) apply(journey.target);
-          journey = null;
-          layer.classList.remove("active");
-          root.classList.remove("water-covering");
-        }
-
         function frame(now) {
           if (!journey) return;
           var j = journey;
-          var t = now - j.start;
-          var toDark = j.target === "dark";
-          var done = false;
-
-          if (toDark) {
-            var p = clamp01(t / j.moveMs);
-            S.level = lerp(j.from.level, 1.06, easeSmooth(p));
-            /* 満ちてくると夜色に深まる */
-            S.night = Math.max(j.from.night, smooth(0.78, 1.0, S.level));
-            /* 左から満ちるので、途中だけ左が少し高い */
-            S.slope = Math.sin(Math.PI * p);
-            S.alpha = lerp(j.from.alpha, 1, clamp01(t / 300));
-            if (!j.swapped && S.level >= 1.03 && S.night >= 0.96) {
-              apply("dark");
-              j.swapped = true;
-            }
-            /* 満ちたら、夜色のまま静かに消えていく */
-            var fadeP = clamp01((t - j.moveMs) / 600);
-            if (fadeP > 0) S.alpha = 1 - easeSmooth(fadeP);
-            done = fadeP >= 1;
-          } else if (t < j.coverMs) {
-            /* 覆い直し: 夜色に戻してからテーマを替える */
-            var cp = easeSmooth(clamp01(t / j.coverMs));
-            S.level = lerp(j.from.level, 1.06, cp);
-            S.night = lerp(j.from.night, 1, cp);
-            S.alpha = lerp(j.from.alpha, 1, cp);
-            S.slope = lerp(j.from.slope, 0, cp);
-          } else {
-            if (!j.swapped) {
-              syncUniforms(t / 1000);
-              renderer.render(scene, camera);
-              apply("light");
-              j.swapped = true;
-              j.from = { level: S.level, night: S.night, slope: 0, alpha: 1 };
-              j.start = now;
-              t = 0;
-              var range = Math.abs(-0.06 - S.level) / 1.12;
-              j.moveMs = Math.max(900, 2400 * range);
-            }
-            /* 夜色が水色に戻りながら、水位が下がる */
-            var dp = clamp01(t / j.moveMs);
-            S.level = lerp(j.from.level, -0.06, easeSmooth(dp));
-            S.night = lerp(j.from.night, 0, easeSmooth(clamp01(t / 1050)));
-            S.slope = -Math.sin(Math.PI * dp) * 0.7;
-            S.alpha = 1;
-            done = dp >= 1;
+          var elapsed = now - j.start;
+          var DUR = 2150;
+          var p = clamp01(elapsed / 1400);
+          var front = easeInOut(p) * 1.08 - 0.04; /* 境目の位置 0..1 */
+          if (!j.swapped && elapsed >= 1400) { apply(j.target); j.swapped = true; }
+          /* 切り替え後は、本体がふわっと現れる */
+          if (j.swapped) {
+            var rp = easeInOut(clamp01((elapsed - 1450) / 700));
+            document.querySelectorAll("#view-home, #view-pigeon, #view-dawn, #view-wasabi, .site-footer")
+              .forEach(function (v) {
+                v.style.opacity = rp;
+                v.style.transform = "translateY(" + ((1 - rp) * 8).toFixed(1) + "px)";
+                v.style.filter = rp < 1 ? "blur(" + ((1 - rp) * 2).toFixed(2) + "px)" : "";
+              });
           }
-
-          syncUniforms(t / 1000);
-          renderer.render(scene, camera);
-
-          if (done) {
-            finishJourney();
-          } else {
-            j.raf = requestAnimationFrame(frame);
+          var alpha = 1 - easeInOut(clamp01((elapsed - 1400) / 550));
+          ctx.clearRect(0, 0, vw, vh);
+          ctx.globalAlpha = alpha;
+          /* 境目より上は新しい背景色 */
+          ctx.fillStyle = j.toDark ? "#161614" : "#f8f7f4";
+          ctx.fillRect(0, 0, vw, Math.max(0, front * vh));
+          ctx.font = "10px ui-monospace, Menlo, monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          var warm = j.toDark ? 0 : 1;
+          for (var cy = 0; cy < rows; cy++) {
+            var y = rows > 1 ? cy / (rows - 1) : 0.5;
+            var dist = y - front;
+            if (dist > 0.16) continue;
+            /* モノクロ。ダークへは白、ライトへは黒 */
+            var mono = warm ? 28 : 235;
+            var rowA = clamp01(Math.exp(-Math.pow(dist / 0.07, 2)) + (dist < 0 ? 0.35 : 0));
+            ctx.fillStyle = "rgba(" + mono + "," + mono + "," + mono + "," +
+              (0.25 + rowA * 0.75).toFixed(3) + ")";
+            for (var cx = 0; cx < cols; cx++) {
+              var x = cols > 1 ? cx / (cols - 1) : 0.5;
+              /* 境目はうねりながら崩れる */
+              var edge = front
+                + Math.sin(x * 11 + elapsed / 300) * 0.008
+                + (hash(cx, Math.floor(elapsed / 90)) - 0.5) * 0.02;
+              var d = Math.exp(-Math.pow((y - edge) / 0.045, 2));
+              /* 取得した画面の形に沿って崩れる */
+              var cap = j.grid ? j.grid[cy * cols + cx] : 0;
+              d *= 0.25 + cap * 0.95;
+              if (y < edge) d = Math.max(d, cap * 0.3); /* 上は疎らに残る */
+              var h = hash(cx * 5, cy * 11);
+              if (h > d) continue;
+              /* 1文字ずつセルの中心に正確に置く */
+              ctx.fillText(h < d * d ? ":" : ".",
+                           (cx + 0.5) * CELL_W, (cy + 0.5) * CELL_H);
+            }
           }
+          ctx.globalAlpha = 1;
+          if (elapsed >= DUR) {
+            if (!j.swapped) apply(j.target);
+            journey = null;
+            layer.classList.remove("active");
+            root.classList.remove("water-covering");
+            document.querySelectorAll("#view-home, #view-pigeon, #view-dawn, #view-wasabi, .site-footer")
+              .forEach(function (v) {
+                v.style.opacity = ""; v.style.transform = ""; v.style.filter = "";
+              });
+            return;
+          }
+          j.raf = requestAnimationFrame(frame);
         }
-
+        function startJourney(target) {
+          journey = {
+            target: target, toDark: target === "dark",
+            start: performance.now(), swapped: false, raf: 0
+          };
+          resize();
+          journey.grid = captureDensity(cols, rows, CELL_W, CELL_H, vw, vh);
+          layer.classList.add("active");
+          root.classList.add("water-covering");
+          journey.raf = requestAnimationFrame(frame);
+        }
         toggle.addEventListener("click", function () {
-          var wasFlowing = !!journey;
-          var target = wasFlowing
+          var target = journey
             ? (journey.target === "dark" ? "light" : "dark")
             : (current() === "dark" ? "light" : "dark");
-
-          if (reduced.matches || !initGL()) {
+          if (reduced.matches) {
             if (journey) cancelAnimationFrame(journey.raf);
             journey = null;
             layer.classList.remove("active");
@@ -2194,10 +2198,294 @@
             return;
           }
           if (journey) cancelAnimationFrame(journey.raf);
-          startJourney(target, wasFlowing);
+          startJourney(target);
         });
       })();
     </script>
 
+  
+    <script>
+      (function () {
+        "use strict";
+        /* 日本語切り替え。説明文は元の文のまま、訳だけを当てる */
+        var JA = {
+          "Web · Beta": "Web、ベータ",
+          "In concept": "構想中",
+          "It’s the night before a test and you want that one person’s study handout. Or you were absent and your notebook is blank, but asking feels awkward. Pigeon is a note and handout sharing tool for our school year, built to fill that gap.":
+            "テスト前、あの人の対策プリントがほしい、休んでいてノートが真っ白、でも連絡はしづらい…そういうもどかしさを少しでも埋めようと、学年内ノート・プリント共有ツール”Pigeon”を作っています。",
+          "I hope to release it around university: an IDE and ADE for building for every platform from a Mac. A dream, basically.":
+            "大学ぐらいにリリースしたいなと思っている、Macで全プラットフォームの開発をできるまあ行ってしまえば夢のIDE&ADEです。",
+          "A home server run as a middle schooler’s hobby.": "中学生の趣味程度の自宅鯖",
+          "The person who made KimSeek, developing all kinds of things with AI.":
+            "AIを使って色々開発などをしているKimSeekをつくった人です。",
+          "Just an incredibly amazing person. I respect them so much.":
+            "とにかくめっちゃすごい人。すごく尊敬してます",
+          "Personal development projects, daily activities, and more.": "個人開発の作品や日々の活動など",
+          "Drafts written just to take a breather.": "息抜き程度の草稿たち",
+          "An audio archive site.": "音源アーカイブサイト",
+          "Notes, passed hand to hand.": "ノートを、手から手へ。",
+          "Pigeon is a service for sharing notes and handouts with classmates — the things that usually get passed around within the same school year, kept in one place instead.":
+            "Pigeonは、同級生とノートやプリントを共有するサービスです。同じ学年の中で回るものを、一か所に集めます。",
+          "It’s private — for classmates only — so there’s no public link to it here.":
+            "同級生だけの非公開サービスなので、ここに公開リンクはありません。",
+          "Notes & handouts": "ノートとプリント",
+          "Shared": "共有",
+          "The notes and handouts that circulate among classmates, gathered in one place.":
+            "同級生のあいだを回るノートやプリントを、一か所に。",
+          "Private by design": "非公開が前提",
+          "Classmates only": "同級生のみ",
+          "Pigeon isn’t open to the public, and it isn’t linked from here.":
+            "Pigeonは一般公開していません。ここからもリンクしていません。",
+          "Every post carries a file": "投稿には必ずファイル",
+          "Attachments": "添付ファイル",
+          "A post is the note or handout itself, not just text about one.":
+            "投稿は、ノートやプリントそのもの。文字だけの投稿はありません。",
+          "In beta": "ベータ中",
+          "Currently in beta, passed around within the same school year.":
+            "現在ベータ中。同じ学年の中で回しています。",
+          "In concept · Not released yet": "構想中、未リリース",
+          "Every platform, from one Mac.": "すべてのプラットフォームを、1台のMacから。",
+          "Dawn is the IDE I dream of building one day — a place to make apps for Windows, Android, the web, Linux, and Apple platforms without ever leaving macOS.":
+            "Dawnは、いつか作りたい夢のIDEです。macOSから離れることなく、Windows、Android、Web、Linux、Appleプラットフォーム向けのアプリを作れる場所。",
+          "No emulator window to boot, and no separate project to maintain for each platform. You write your app once, and Dawn shows it the way it should feel on each platform — native, not simulated.":
+            "エミュレータのウィンドウを起動することも、プラットフォームごとに別プロジェクトを保つこともありません。アプリを一度書けば、Dawnが各プラットフォームらしい姿で見せます。シミュレーションではなく、ネイティブに。",
+          "It’s still a concept, not a released app. I’m building it piece by piece, starting with the hardest part.":
+            "まだ構想で、リリースされたアプリではありません。一番難しいところから、少しずつ作っています。",
+          "No emulator feel": "エミュレータっぽさなし",
+          "Native surfaces": "ネイティブな画面",
+          "Each platform’s interface is drawn as a real, native-feeling surface on the Mac, instead of booting a whole other OS in a window.":
+            "別のOSをウィンドウの中で起動するのではなく、各プラットフォームの画面をMac上に本物らしく描きます。",
+          "No code changes": "コードは変えない",
+          "One project": "ひとつのプロジェクト",
+          "The same project targets every platform. Dawn adapts underneath, so the code you wrote stays the code you wrote.":
+            "同じプロジェクトがすべてのプラットフォームを対象にします。Dawnが下側で合わせるので、書いたコードは書いたままです。",
+          "Quartz first": "まずQuartz",
+          "The first piece is Quartz, bringing WinUI 3 apps to the Mac so they launch and feel like native Mac apps — light, not a heavy compatibility layer.":
+            "最初の部品はQuartz。WinUI 3アプリをMacに持ってきて、ネイティブなMacアプリのように起動して感じられるようにします。重い互換レイヤーではなく、軽く。",
+          "Built to last": "長く作る",
+          "Long term": "長期計画",
+          "Dawn is a long-term project I’m aiming to release while at university, designed now so it still holds up then.":
+            "Dawnは、大学のうちのリリースを目指す長期プロジェクトです。そのときまで持つように、今から設計しています。",
+          "WinUI 3 · First piece": "WinUI 3、最初の部品",
+          "Windows apps that launch on the Mac and feel native there.": "Macで起動して、Macらしく感じられるWindowsアプリ。",
+          "Web · Planned": "Web、予定",
+          "The web at every size, previewed side by side as you build.": "あらゆるサイズのWebを、作りながら並べて確認。",
+          "Android · Planned": "Android、予定",
+          "Android apps running snappily on the Mac, with no emulator to boot.": "エミュレータなしで、Mac上で軽快に動くAndroidアプリ。",
+          "Linux · Planned": "Linux、予定",
+          "Linux interfaces as native-feeling surfaces, in the same project.": "Linuxの画面も、同じプロジェクトの中でネイティブらしく。",
+          "Apple · Planned": "Apple、予定",
+          "iPhone, iPad, and Mac previews without leaving Dawn.": "Dawnを離れずに、iPhone、iPad、Macのプレビュー。",
+          "Custom OS · Planned": "独自OS、予定",
+          "Even a custom OS one day, for systems that don’t exist yet.": "いつかは独自OSまで。まだ存在しないシステムのために。",
+          "Archives that keep their links.": "リンクを保ったままのアーカイブ。",
+          "macOS · Version 1.1.0": "macOS、バージョン1.1.0",
+          "Compress a folder full of symbolic links with most archivers and something quietly goes wrong — the links get followed and replaced with copies, or they come back broken on the other side.":
+            "シンボリックリンクだらけのフォルダを普通のアーカイバで圧縮すると、静かに何かがおかしくなります。リンクが辿られてコピーに置き換わったり、向こう側で壊れて戻ってきたり。",
+          "Wasabi doesn’t do that. A symlink goes in as a symlink and comes out as a symlink, in both directions. That’s the whole reason it exists.":
+            "Wasabiはそうしません。シンボリックリンクはシンボリックリンクのまま入り、シンボリックリンクのまま出てきます。どちらの向きでも。それが存在理由のすべてです。",
+          "Both ways": "どちらの向きも",
+          "Compress and extract without following, flattening, or breaking symbolic links.":
+            "シンボリックリンクを辿らず、潰さず、壊さずに圧縮・展開。",
+          "No fuss": "手間なし",
+          "Drop files on Wasabi to pack them. Drop an archive to unpack it.":
+            "ファイルをWasabiに落とせば圧縮。アーカイブを落とせば展開。",
+          "The formats you actually meet, handled quietly in a native Mac interface.":
+            "実際に目にする形式を、ネイティブなMacの画面で静かに扱います。",
+          "Wasabi can also build disk images, with the filesystem of your choice.":
+            "ファイルシステムを選んで、ディスクイメージも作れます。"
+        };
+        var HEAD_JA = {
+          "Projects": "プロジェクト",
+          "Links": "リンク",
+          "Friends": "相互リンク",
+          "What it is": "Pigeonについて",
+          "The idea": "考え方",
+          "Pieces": "部品たち",
+          "What it does": "できること"
+        };
+        var SELECTOR = ".project .tag, .project p, .friend p, .intro .lead, " +
+          "#view-pigeon .intro p, #view-dawn .intro p, #view-wasabi .intro p, .who .name";
+        var els = Array.prototype.slice.call(document.querySelectorAll(SELECTOR));
+        els.forEach(function (el) {
+          el.dataset.enText = el.textContent.replace(/\s+/g, " ").trim();
+        });
+        document.querySelectorAll("h2").forEach(function (h2) {
+          var ja = HEAD_JA[h2.textContent.trim()];
+          if (!ja) return;
+          var sub = document.createElement("span");
+          sub.className = "ja-sub";
+          sub.textContent = ja;
+          h2.appendChild(sub);
+        });
+        var mailLink = document.querySelector('#links a[href^="mailto:"]');
+        var mailText = null;
+        if (mailLink) {
+          for (var i = 0; i < mailLink.childNodes.length; i++) {
+            if (mailLink.childNodes[i].nodeType === 3 && mailLink.childNodes[i].textContent.trim()) {
+              mailText = mailLink.childNodes[i];
+              break;
+            }
+          }
+        }
+        var toggle = document.getElementById("lang-switch");
+        function apply(lang) {
+          document.documentElement.setAttribute("lang", lang);
+          els.forEach(function (el) {
+            var en = el.dataset.enText;
+            el.textContent = lang === "ja" && JA[en] ? JA[en] : en;
+          });
+          if (mailText) mailText.textContent = lang === "ja" ? "メール " : "Email ";
+          if (toggle) {
+            toggle.classList.toggle("is-ja", lang === "ja");
+            toggle.querySelectorAll(".lang-opt").forEach(function (b) {
+              var active = b.getAttribute("data-lang-opt") === lang;
+              b.classList.toggle("is-active", active);
+              b.setAttribute("aria-pressed", String(active));
+            });
+          }
+          try { localStorage.setItem("kbst0721-lang", lang); } catch (e) {}
+        }
+        if (toggle) {
+          toggle.addEventListener("click", function (event) {
+            var opt = event.target.getAttribute("data-lang-opt");
+            if (opt) { apply(opt); return; }
+            apply(document.documentElement.getAttribute("lang") === "ja" ? "en" : "ja");
+          });
+        }
+        apply(document.documentElement.getAttribute("lang") === "ja" ? "ja" : "en");
+        /* 開いた直後はつまみを滑らせない */
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { if (toggle) toggle.classList.add("anim"); });
+        });
+      })();
+    </script>
+  
+  
+    <script>
+      (function () {
+        "use strict";
+        /* EN/JP切り替え: その場で文字だけが . と : になって、
+           750msほどで自然に新しい文字になる。モノクロ */
+        var sw = document.getElementById("lang-switch");
+        if (!sw) return;
+        var canvas = document.createElement("canvas");
+        canvas.setAttribute("aria-hidden", "true");
+        canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;z-index:85;pointer-events:none;visibility:hidden";
+        document.body.appendChild(canvas);
+        var ctx = canvas.getContext("2d");
+        var busy = false, bypass = false;
+        /* いま見えている画面をその場で取得する:
+           ヒーローのcanvasの画素と、文字の行の矩形から密度を作る */
+        function captureDensity(cols, rows, CELL_W, CELL_H, vw, vh) {
+          var grid = new Float32Array(cols * rows);
+          var view = document.querySelector(
+            "#view-home:not([hidden]), #view-pigeon:not([hidden]), " +
+            "#view-dawn:not([hidden]), #view-wasabi:not([hidden])");
+          var roots = [view, document.querySelector(".site-footer")];
+          roots.forEach(function (rootEl) {
+            if (!rootEl) return;
+            var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+            var node;
+            while ((node = walker.nextNode())) {
+              if (!node.textContent.trim()) continue;
+              /* 視覚的に隠れた文字は拾わない */
+              if (node.parentElement &&
+                  node.parentElement.closest(".visually-hidden")) continue;
+              var range = document.createRange();
+              range.selectNodeContents(node);
+              var rects = range.getClientRects();
+              for (var i = 0; i < rects.length; i++) {
+                var r = rects[i];
+                if (r.bottom < 0 || r.top > vh || r.width < 2 || r.height < 2) continue;
+                var x0 = Math.max(0, Math.floor(r.left / CELL_W));
+                var x1 = Math.min(cols - 1, Math.ceil(r.right / CELL_W));
+                var y0 = Math.max(0, Math.floor(r.top / CELL_H));
+                var y1 = Math.min(rows - 1, Math.ceil(r.bottom / CELL_H));
+                for (var cy = y0; cy <= y1; cy++)
+                  for (var cx = x0; cx <= x1; cx++)
+                    grid[cy * cols + cx] = Math.max(grid[cy * cols + cx], 0.85);
+              }
+            }
+          });
+          return grid;
+        }
+
+        function hash(x, y) {
+          var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+          return n - Math.floor(n);
+        }
+        function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+        function easeInOut(p) {
+          return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        }
+        function textEls() {
+          return Array.prototype.slice.call(document.querySelectorAll(
+            ".who, .intro, h2, .project, .friend, .links, .topbar, .download-row, footer"));
+        }
+        sw.addEventListener("click", function (event) {
+          if (bypass) return;
+          var btn = event.target.closest("[data-lang-opt]");
+          if (!btn) return;
+          var target = btn.getAttribute("data-lang-opt");
+          if (document.documentElement.getAttribute("lang") === target) return;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          if (busy) return;
+          busy = true;
+          var vw = window.innerWidth, vh = window.innerHeight;
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = vw * dpr; canvas.height = vh * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          var CELL_W0 = 6, CELL_H0 = 9;
+          var grid = captureDensity(Math.ceil(vw / CELL_W0), Math.ceil(vh / CELL_H0),
+                                    CELL_W0, CELL_H0, vw, vh);
+          var dark = document.documentElement.getAttribute("data-theme") === "dark";
+          var ink = dark ? "235,235,232" : "28,28,26";
+          var els = textEls();
+          els.forEach(function (el) { el.style.transition = "none"; });
+          canvas.style.visibility = "visible";
+          var start = performance.now(), swapped = false;
+          var CELL_W = 6, CELL_H = 9;
+          var cols = Math.ceil(vw / CELL_W), rows = Math.ceil(vh / CELL_H);
+          function frame(now) {
+            var t = now - start;
+            /* 文字が消えて、ASCIIが満ちて、入れ替わって、文字に戻る */
+            var out = easeInOut(clamp01(t / 260));
+            var back = easeInOut(clamp01((t - 480) / 300));
+            var opacity = Math.max(0, 1 - out) + back;
+            if (opacity > 1) opacity = 1;
+            els.forEach(function (el) { el.style.opacity = opacity; });
+            if (!swapped && t >= 400) {
+              bypass = true; btn.click(); bypass = false;
+              swapped = true;
+            }
+            var density = Math.sin(clamp01(t / 780) * Math.PI);
+            ctx.clearRect(0, 0, vw, vh);
+            ctx.font = "10px ui-monospace, Menlo, monospace";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            for (var cy = 0; cy < rows; cy++) {
+              var y = (cy + 0.5) * CELL_H;
+              ctx.fillStyle = "rgba(" + ink + "," + (0.25 + density * 0.65).toFixed(3) + ")";
+              for (var cx = 0; cx < cols; cx++) {
+                var cap = grid[cy * cols + cx];
+                if (cap <= 0) continue;
+                var h = hash(cx * 5, cy * 11);
+                var d = cap * density;
+                if (h > d) continue;
+                /* 1文字ずつセルの中心に正確に置く */
+                ctx.fillText(h < d * d ? ":" : ".", (cx + 0.5) * CELL_W, y);
+              }
+            }
+            if (t < 800) { requestAnimationFrame(frame); return; }
+            els.forEach(function (el) { el.style.opacity = ""; el.style.transition = ""; });
+            canvas.style.visibility = "hidden";
+            busy = false;
+          }
+          requestAnimationFrame(frame);
+        }, true);
+      })();
+    </script>
   </body>
 </html>
