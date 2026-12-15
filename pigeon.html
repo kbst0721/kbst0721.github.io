@@ -446,6 +446,9 @@
       #pigeon-hero { display: block; width: 100%; height: 100%; }
       #view-pigeon .backlink:hover { color: var(--accent); }
       #view-pigeon .intro { margin-top: 0; }
+      .hero-dawn { background: #cfe6f5; margin-top: 18px; }
+      #dawn-hero { display: block; width: 100%; height: 100%; }
+      #view-dawn .backlink:hover { color: #c47b1e; }
 
       .download-row {
         margin-top: 36px;
@@ -511,7 +514,7 @@
           Wasabi,
           a Mac archive tool that keeps symbolic links intact. Further out, I
           dream of building
-          <a class="ilink" href="#projects"><svg class="ic ic-plain ic-dawn" viewBox="-866 -983 1732 1966" aria-hidden="true"><defs><linearGradient id="dawn-sky" x1="0" y1="-1000" x2="0" y2="1000" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8FA3E8"/><stop offset="0.28" stop-color="#A9A8F0"/><stop offset="0.52" stop-color="#CDB4F2"/><stop offset="0.72" stop-color="#F2B8D0"/><stop offset="0.88" stop-color="#FFC9B0"/><stop offset="1" stop-color="#FFE3C2"/></linearGradient><linearGradient id="dawn-sun" x1="0" y1="0" x2="0" y2="1000" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF8D6"/><stop offset="0.25" stop-color="#FFED9E"/><stop offset="0.5" stop-color="#FFD194"/><stop offset="0.75" stop-color="#FFB08A"/><stop offset="1" stop-color="#FF9D8A"/></linearGradient><clipPath id="dawn-hex"><polygon points="0,-983 866,-491 866,491 0,983 -866,491 -866,-491"/></clipPath></defs><polygon points="0,-983 866,-491 866,491 0,983 -866,491 -866,-491" fill="url(#dawn-sky)"/><g clip-path="url(#dawn-hex)"><circle cx="0" cy="1000" r="1000" fill="url(#dawn-sun)"/></g></svg>Dawn</a>
+          <a class="ilink" href="dawn.html"><svg class="ic ic-plain ic-dawn" viewBox="-866 -983 1732 1966" aria-hidden="true"><defs><linearGradient id="dawn-sky" x1="0" y1="-1000" x2="0" y2="1000" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8FA3E8"/><stop offset="0.28" stop-color="#A9A8F0"/><stop offset="0.52" stop-color="#CDB4F2"/><stop offset="0.72" stop-color="#F2B8D0"/><stop offset="0.88" stop-color="#FFC9B0"/><stop offset="1" stop-color="#FFE3C2"/></linearGradient><linearGradient id="dawn-sun" x1="0" y1="0" x2="0" y2="1000" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF8D6"/><stop offset="0.25" stop-color="#FFED9E"/><stop offset="0.5" stop-color="#FFD194"/><stop offset="0.75" stop-color="#FFB08A"/><stop offset="1" stop-color="#FF9D8A"/></linearGradient><clipPath id="dawn-hex"><polygon points="0,-983 866,-491 866,491 0,983 -866,491 -866,-491"/></clipPath></defs><polygon points="0,-983 866,-491 866,491 0,983 -866,491 -866,-491" fill="url(#dawn-sky)"/><g clip-path="url(#dawn-hex)"><circle cx="0" cy="1000" r="1000" fill="url(#dawn-sun)"/></g></svg>Dawn</a>
           &mdash; an IDE for making apps for every platform, right from a Mac.
         </p>
         <p>
@@ -530,7 +533,7 @@
             <p>A note and handout sharing service for classmates, passed around within the same school year.</p>
           </div>
           <div class="project">
-            <div class="head"><span class="name">Dawn</span><span class="tag">In concept</span></div>
+            <div class="head"><span class="name"><a href="dawn.html">Dawn <span class="arr">&#8594;</span></a></span><span class="tag">In concept</span></div>
             <p>A dream IDE for building apps for every platform from a Mac. Nothing that feels like an emulator.</p>
           </div>
           <div class="project">
@@ -685,6 +688,94 @@
             <div class="project">
               <div class="head"><span class="name">In beta</span><span class="tag">Web</span></div>
               <p>Currently in beta, passed around within the same school year.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <div id="view-dawn" hidden>
+      <div class="topbar">
+        <a class="backlink" href="index.html">&#8592; kbst0721</a>
+      </div>
+      <header class="hero hero-dawn">
+        <h1 class="visually-hidden">Dawn</h1>
+        <canvas id="dawn-hero" role="img" aria-label="Dawn in white dot letters across a hexagon holding a rising sun, over a bright morning sky drawn in halftone dots"></canvas>
+      </header>
+
+      <main class="wrap">
+        <div class="who">
+          <div class="name">In concept &middot; Not released yet</div>
+        </div>
+
+        <div class="intro">
+          <p class="lead">Every platform, from one Mac.</p>
+          <p>
+            Dawn is the IDE I dream of building one day &mdash; a place to
+            make apps for Windows, Android, the web, Linux, and Apple
+            platforms without ever leaving macOS.
+          </p>
+          <p>
+            No emulator window to boot, and no separate project to maintain
+            for each platform. You write your app once, and Dawn shows it
+            the way it should feel on each platform &mdash; native, not
+            simulated.
+          </p>
+          <p>
+            It&rsquo;s still a concept, not a released app. I&rsquo;m
+            building it piece by piece, starting with the hardest part.
+          </p>
+        </div>
+
+        <section id="dawn-idea">
+          <h2>The idea</h2>
+          <div class="projects flat">
+            <div class="project">
+              <div class="head"><span class="name">No emulator feel</span><span class="tag">Native surfaces</span></div>
+              <p>Each platform&rsquo;s interface is drawn as a real, native-feeling surface on the Mac, instead of booting a whole other OS in a window.</p>
+            </div>
+            <div class="project">
+              <div class="head"><span class="name">No code changes</span><span class="tag">One project</span></div>
+              <p>The same project targets every platform. Dawn adapts underneath, so the code you wrote stays the code you wrote.</p>
+            </div>
+            <div class="project">
+              <div class="head"><span class="name">Quartz first</span><span class="tag">Windows</span></div>
+              <p>The first piece is Quartz, bringing WinUI 3 apps to the Mac so they launch and feel like native Mac apps &mdash; light, not a heavy compatibility layer.</p>
+            </div>
+            <div class="project">
+              <div class="head"><span class="name">Built to last</span><span class="tag">Long term</span></div>
+              <p>Dawn is a long-term project I&rsquo;m aiming to release while at university, designed now so it still holds up then.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="dawn-pieces">
+          <h2>Pieces</h2>
+          <div class="projects flat">
+            <div class="project">
+              <div class="head"><span class="name">Quartz</span><span class="tag">WinUI 3 &middot; First piece</span></div>
+              <p>Windows apps that launch on the Mac and feel native there.</p>
+            </div>
+            <div class="project">
+              <div class="head"><span class="name">Wave</span><span class="tag">Web &middot; Planned</span></div>
+              <p>The web at every size, previewed side by side as you build.</p>
+            </div>
+            <div class="project">
+              <div class="head"><span class="name">Clay</span><span class="tag">Android &middot; Planned</span></div>
+              <p>Android apps running snappily on the Mac, with no emulator to boot.</p>
+            </div>
+            <div class="project">
+              <div class="head"><span class="name">Tundra</span><span class="tag">Linux &middot; Planned</span></div>
+              <p>Linux interfaces as native-feeling surfaces, in the same project.</p>
+            </div>
+            <div class="project">
+              <div class="head"><span class="name">Pearl</span><span class="tag">Apple &middot; Planned</span></div>
+              <p>iPhone, iPad, and Mac previews without leaving Dawn.</p>
+            </div>
+            <div class="project">
+              <div class="head"><span class="name">Island</span><span class="tag">Custom OS &middot; Planned</span></div>
+              <p>Even a custom OS one day, for systems that don&rsquo;t exist yet.</p>
             </div>
           </div>
         </section>
@@ -1172,28 +1263,34 @@
       (function () {
         "use strict";
 
-        /* ---------- ビュー切り替え (#wasabi / #pigeon) ---------- */
+        /* ---------- ビュー切り替え (#wasabi / #pigeon / #dawn) ---------- */
         var homeView = document.getElementById("view-home");
         var wasabiView = document.getElementById("view-wasabi");
         var pigeonView = document.getElementById("view-pigeon");
+        var dawnView = document.getElementById("view-dawn");
 
         var currentView = null;
         function route() {
           var view = location.hash === "#wasabi" ? "wasabi"
-            : location.hash === "#pigeon" ? "pigeon" : "home";
+            : location.hash === "#pigeon" ? "pigeon"
+            : location.hash === "#dawn" ? "dawn" : "home";
           if (view === currentView) return; /* #projects 等のページ内リンクはそのまま */
           currentView = view;
           homeView.hidden = view !== "home";
           wasabiView.hidden = view !== "wasabi";
           pigeonView.hidden = view !== "pigeon";
+          dawnView.hidden = view !== "dawn";
           document.title = view === "wasabi" ? "Wasabi — kbst0721"
             : view === "pigeon" ? "Pigeon — kbst0721"
+            : view === "dawn" ? "Dawn — kbst0721"
             : "kbst0721";
           if (location.hash !== "#projects") window.scrollTo(0, 0);
           if (view === "wasabi") {
             drawWasabi();
           } else if (view === "pigeon") {
             drawPigeon();
+          } else if (view === "dawn") {
+            drawDawn();
           } else {
             /* 隠れている間に変わった幅で日の出を描き直させる */
             window.dispatchEvent(new Event("resize"));
@@ -1510,19 +1607,176 @@
           pctx.fill();
         }
 
+        /* ---------- Dawn ヒーロー: 明るい朝の空と六角形 ---------- */
+        var dawnCanvas = document.getElementById("dawn-hero");
+        var dctx = dawnCanvas.getContext("2d");
+
+        function drawDawn() {
+          var rect = dawnCanvas.getBoundingClientRect();
+          if (rect.width < 10 || rect.height < 10) return;
+          var W = rect.width, H = rect.height;
+          var DPR = Math.min(window.devicePixelRatio || 1, 2);
+          dawnCanvas.width = Math.round(W * DPR);
+          dawnCanvas.height = Math.round(H * DPR);
+          dctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          dctx.fillStyle = "#cfe6f5";
+          dctx.fillRect(0, 0, W, H);
+          var aspect = W / H;
+
+          var cell = clamp(W / 420, 1.9, 4.0);
+          var cols = Math.ceil(W / cell);
+          var rows = Math.ceil(H / cell);
+          cell = W / cols;
+          var cellH = H / rows;
+
+          /* 六角形(アイコンと同じ、上下が尖った形)と半円の太陽 */
+          var hexCx = W * 0.5, hexCy = H * 0.48;
+          var hexR = Math.min(H * 0.44, W * 0.30);
+          var sunCy = hexCy + hexR * 0.98, sunR = hexR * 0.72;
+
+          /* 文字マスク: Dawn は六角形の中に収まる幅で、白いドット文字 */
+          var textW = hexR * 1.732 * 0.88;
+          var mask = document.createElement("canvas");
+          mask.width = cols; mask.height = rows;
+          var mctx = mask.getContext("2d", { willReadFrequently: true });
+          var fontStack = '"Geist", -apple-system, "Helvetica Neue", sans-serif';
+          mctx.font = "400 100px " + fontStack;
+          var measured = mctx.measureText("Dawn").width || 100;
+          var fontPx = 100 * (cols * textW / W) / measured;
+          mctx.font = "400 " + fontPx + "px " + fontStack;
+          mctx.textAlign = "center";
+          mctx.textBaseline = "middle";
+          mctx.fillStyle = "#fff";
+          mctx.fillText("Dawn", cols / 2, rows * hexCy / H - rows * 0.02);
+          var maskData = mctx.getImageData(0, 0, cols, rows).data;
+
+          function stops(list, t) {
+            for (var i = 1; i < list.length; i++) {
+              if (t <= list[i][0]) {
+                var a = list[i - 1], b = list[i];
+                return mixc(a[1], b[1], (t - a[0]) / (b[0] - a[0]));
+              }
+            }
+            return list[list.length - 1][1];
+          }
+          var skyStops = [[0, [143, 193, 238]], [0.45, [207, 233, 247]],
+                          [0.75, [253, 238, 203]], [1, [255, 233, 184]]];
+          var hexStops = [[0, [108, 138, 228]], [0.28, [146, 148, 236]],
+                          [0.52, [188, 158, 238]], [0.72, [233, 158, 198]],
+                          [0.88, [255, 196, 163]], [1, [255, 224, 184]]];
+          var sunStops = [[0, [255, 248, 214]], [0.4, [255, 231, 150]],
+                          [0.75, [255, 196, 138]], [1, [255, 171, 133]]];
+
+          var buckets = {};
+          var textDots = [];
+          function pushDot(color, x, y, r) {
+            if (!buckets[color]) buckets[color] = [];
+            buckets[color].push(x, y, r);
+          }
+
+          for (var gy = 0; gy < rows; gy++) {
+            var ny = (gy + 0.5) / rows;
+            for (var gx = 0; gx < cols; gx++) {
+              var nx = (gx + 0.5) / cols;
+              var px = (gx + 0.5) * cell;
+              var py = (gy + 0.5) * cellH;
+
+              /* 明るい朝の空: 空色から淡い黄色へ */
+              var col = stops(skyStops, ny);
+              /* 横に流れる薄い雲 */
+              var cloud = fbm(nx * 3.0 + 7.0, ny * 26);
+              var cloudAmt = clamp((cloud - 0.52) / 0.3, 0, 1) * 0.38 *
+                             clamp(ny / 0.14, 0, 1);
+              col = mixc(col, [255, 255, 255], cloudAmt);
+              /* 六角形のまわりの暖かい光 */
+              var hdx = (px - hexCx) / hexR, hdy = (py - hexCy) / hexR;
+              var hexNorm = Math.max(Math.abs(hdx) / 0.866,
+                                     Math.abs(hdy) + Math.abs(hdx) / 1.732);
+              var glow = Math.exp(-Math.pow((hexNorm - 1) * hexR / 46, 2));
+              col = mixc(col, [255, 226, 168], glow * 0.45);
+
+              /* 下部の淡い丘 */
+              var hillY = 0.90 - 0.10 * Math.exp(-Math.pow((nx - 0.18) / 0.34, 2))
+                               - 0.12 * Math.exp(-Math.pow((nx - 0.86) / 0.36, 2))
+                               - (fbm(nx * 12, 4.2) - 0.5) * 0.025;
+              if (ny > hillY) {
+                var hDepth = clamp((ny - hillY) / 0.22, 0, 1);
+                col = mixc([186, 214, 196], [148, 192, 172], hDepth);
+                col = mixc(col, [255, 238, 196],
+                           clamp(1 - (ny - hillY) / 0.016, 0, 1) * 0.5);
+              }
+
+              if (hexNorm <= 1) {
+                /* 六角形の中: アイコンの空の色 */
+                var ht = clamp((py - (hexCy - hexR)) / (hexR * 2), 0, 1);
+                col = stops(hexStops, ht);
+                col = mixc(col, [255, 255, 255],
+                           (fbm(nx * 30, ny * 30) - 0.5) * 0.07 + 0.035);
+                /* 半円の太陽 */
+                var sdx = px - hexCx, sdy = py - sunCy;
+                if (sdx * sdx + sdy * sdy < sunR * sunR) {
+                  var st = clamp((py - (sunCy - sunR)) / sunR, 0, 1);
+                  col = stops(sunStops, st);
+                }
+                /* 縁の薄い光 */
+                if (hexNorm > 0.962) {
+                  col = mixc(col, [255, 255, 255],
+                             (hexNorm - 0.962) / 0.038 * 0.4);
+                }
+                /* 文字の後ろをほんの少し落として白を立てる */
+                var shade = 1 - 0.13 * Math.exp(-(
+                  Math.pow((px - hexCx) / (textW * 0.58), 2) +
+                  Math.pow((py - hexCy) / (hexR * 0.34), 2)));
+                col = [col[0] * shade, col[1] * shade, col[2] * shade];
+              }
+
+              var lum = (0.299 * col[0] + 0.587 * col[1] + 0.114 * col[2]) / 255;
+              var key = "rgb(" + Math.round(col[0] / 6) * 6 + "," +
+                        Math.round(col[1] / 6) * 6 + "," +
+                        Math.round(col[2] / 6) * 6 + ")";
+              pushDot(key, px, py, cell * (0.40 + 0.12 * lum));
+
+              var m = maskData[(gy * cols + gx) * 4 + 3] / 255;
+              if (m > 0.45) {
+                textDots.push(px, py, cell * (0.39 + 0.04 * m));
+              }
+            }
+          }
+
+          for (var k in buckets) {
+            var dots = buckets[k];
+            dctx.fillStyle = k;
+            dctx.beginPath();
+            for (var i = 0; i < dots.length; i += 3) {
+              dctx.moveTo(dots[i] + dots[i + 2], dots[i + 1]);
+              dctx.arc(dots[i], dots[i + 1], dots[i + 2], 0, Math.PI * 2);
+            }
+            dctx.fill();
+          }
+          dctx.fillStyle = "#ffffff";
+          dctx.beginPath();
+          for (var j = 0; j < textDots.length; j += 3) {
+            dctx.moveTo(textDots[j] + textDots[j + 2], textDots[j + 1]);
+            dctx.arc(textDots[j], textDots[j + 1], textDots[j + 2], 0, Math.PI * 2);
+          }
+          dctx.fill();
+        }
+
         var resizeTimer = 0;
         window.addEventListener("resize", function () {
-          if (wasabiView.hidden && pigeonView.hidden) return;
+          if (wasabiView.hidden && pigeonView.hidden && dawnView.hidden) return;
           clearTimeout(resizeTimer);
           resizeTimer = setTimeout(function () {
             if (!wasabiView.hidden) drawWasabi();
             if (!pigeonView.hidden) drawPigeon();
+            if (!dawnView.hidden) drawDawn();
           }, 140);
         });
         if (document.fonts && document.fonts.ready) {
           document.fonts.ready.then(function () {
             if (!wasabiView.hidden) drawWasabi();
             if (!pigeonView.hidden) drawPigeon();
+            if (!dawnView.hidden) drawDawn();
           });
         }
 
