@@ -360,6 +360,93 @@
         .friends { grid-template-columns: 1fr; gap: 22px; }
       }
 
+
+      /* ---- GitHub: 朝焼け色の草グラフ ---- */
+      .contrib { position: relative; margin-top: 0; background: none; border: none; border-radius: 0; }
+      .contrib canvas { display: block; width: 100%; aspect-ratio: 53 / 9.4; background: none; border-radius: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+      .contrib-tip {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 5;
+        padding: 5px 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--ink);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.35;
+        letter-spacing: 0.01em;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate(-50%, calc(-100% - 8px));
+        transition: opacity 0.12s ease;
+      }
+      :root[data-theme="dark"] .contrib-tip { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28); }
+      html[lang="ja"] .contrib-tip { font-family: "M PLUS 1", sans-serif; letter-spacing: 0.04em; }
+      .contrib-tip.show { opacity: 1; }
+      .contrib-cap {
+        margin: 8px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 16px;
+        color: var(--ink-3);
+        font-size: 12.5px;
+        letter-spacing: 0.01em;
+        font-variant-numeric: tabular-nums;
+      }
+      .contrib-legend {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        font-size: 11px;
+        flex: none;
+      }
+      .contrib-legend i {
+        width: 8.5px;
+        height: 8.5px;
+        border-radius: 3px;
+        display: inline-block;
+      }
+      .contrib-legend .lg0 { background: #ede9ee; }
+      .contrib-legend .lg1 { background: #8f76c4; }
+      .contrib-legend .lg2 { background: #b95f9e; }
+      .contrib-legend .lg3 { background: #dd7a45; }
+      .contrib-legend .lg4 { background: #df9a16; }
+      :root[data-theme="dark"] .contrib-legend .lg0 { background: #201e24; }
+      :root[data-theme="dark"] .contrib-legend .lg1 { background: #6f57a8; }
+      :root[data-theme="dark"] .contrib-legend .lg2 { background: #a85f96; }
+      :root[data-theme="dark"] .contrib-legend .lg3 { background: #e08a52; }
+      :root[data-theme="dark"] .contrib-legend .lg4 { background: #f5c84c; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) .contrib-legend .lg0 { background: #201e24; }
+        :root:not([data-theme]) .contrib-legend .lg1 { background: #6f57a8; }
+        :root:not([data-theme]) .contrib-legend .lg2 { background: #a85f96; }
+        :root:not([data-theme]) .contrib-legend .lg3 { background: #e08a52; }
+        :root:not([data-theme]) .contrib-legend .lg4 { background: #f5c84c; }
+      }
+      .contrib-legend span { margin: 0 3px; }
+      h2 .profile-link {
+        margin-left: 12px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-3);
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+      h2 .profile-link:hover { color: var(--accent); }
+      h2 .profile-link .pl-ja { display: none; font-family: "M PLUS 1", sans-serif; letter-spacing: 0.12em; }
+      html[lang="ja"] h2 .profile-link .pl-ja { display: inline; }
+      html[lang="ja"] h2 .profile-link .pl-en { display: none; }
+      #github { visibility: hidden; }
+      #github.ready { visibility: visible; }
+      #github.gone { display: none; }
+
       /* ---- フッター: グラデなし。コンテンツ幅の薄い横線と、小さな一行 ---- */
       .site-footer {
         font-family: "Geist", -apple-system, "Helvetica Neue", sans-serif;
@@ -583,6 +670,40 @@
       .intro-ja { display: none; }
       html[lang="ja"] .intro-ja { display: block; }
       html[lang="ja"] .intro-en { display: none; }
+
+      /* ---- スマホ幅: トグルと重ならない余白、締めた間隔 ---- */
+      @media (max-width: 560px) {
+        .hero {
+          width: calc(100% - 40px);
+          height: clamp(168px, 52vw, 208px);
+          margin-top: calc(66px + env(safe-area-inset-top, 0px));
+          border-radius: 12px;
+        }
+        .topbar {
+          width: calc(100% - 40px);
+          margin-top: calc(66px + env(safe-area-inset-top, 0px));
+        }
+        .hero-wasabi, .hero-pigeon, .hero-dawn { margin-top: 16px; }
+        .wrap { padding: 28px 20px 52px; }
+        .intro { margin-top: 22px; }
+        .intro.prose { font-size: 15px; line-height: 1.75; }
+        html[lang="ja"] .intro.prose, html[lang="ja"] .intro p { line-height: 1.9; }
+        section { margin-top: 56px; }
+        h2 { margin-bottom: 20px; }
+        .projects { gap: 24px; }
+        .friends { gap: 20px; }
+        .links { gap: 16px 28px; }
+        .contrib {
+          overflow-x: auto;
+          overflow-y: hidden;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+        .contrib::-webkit-scrollbar { display: none; }
+        .contrib canvas { width: 560px; max-width: none; }
+        .contrib-cap { width: 560px; }
+        .footer-inner { width: calc(100% - 40px); }
+      }
     </style>
   
     <script>
@@ -660,6 +781,15 @@
         </div>
       </section>
 
+      <section id="github" aria-label="GitHub contributions">
+        <h2>GitHub<a class="profile-link" href="https://github.com/kbst0721"><span class="pl-en">View profile</span><span class="pl-ja">プロフィールを見る</span> <span aria-hidden="true">&#8599;</span></a></h2>
+        <div class="contrib">
+          <canvas id="contrib-canvas" role="img" aria-label="A year of GitHub contributions"></canvas>
+          <div class="contrib-tip" id="contrib-tip" role="status" aria-live="polite"></div>
+          <p class="contrib-cap"><span class="contrib-legend" aria-hidden="true"><span>Less</span><i class="lg0"></i><i class="lg1"></i><i class="lg2"></i><i class="lg3"></i><i class="lg4"></i><span>More</span></span></p>
+        </div>
+      </section>
+
       <section id="links">
         <h2>Links</h2>
         <div class="links">
@@ -668,6 +798,8 @@
           <a href="mailto:kobasato0721@gmail.com">Email <span class="arr">&#8599;</span><span class="sub">kobasato0721@gmail.com</span></a>
         </div>
       </section>
+
+
 
       <section id="friends">
         <h2>Friends</h2>
@@ -2110,7 +2242,7 @@
         /* 文字要素（言語切り替えと同じ範囲）。フロント通過で溶ける */
         function textEls() {
           return Array.prototype.slice.call(document.querySelectorAll(
-            ".who, .intro, h2, .project, .friend, .links, .topbar, .download-row, footer"))
+            ".who, .intro, h2, .project, .friend, .links, .contrib, .topbar, .download-row, footer"))
             .filter(function (el) { return !el.closest("[hidden]"); })
             .map(function (el) {
               var r = el.getBoundingClientRect();
@@ -2119,7 +2251,7 @@
         }
         function clearTextFx() {
           document.querySelectorAll(
-            ".who, .intro, h2, .project, .friend, .links, .topbar, .download-row, footer")
+            ".who, .intro, h2, .project, .friend, .links, .contrib, .topbar, .download-row, footer")
             .forEach(function (el) { el.style.opacity = ""; el.style.transition = ""; });
         }
         function frame(now) {
@@ -2442,7 +2574,7 @@
         }
         function textEls() {
           return Array.prototype.slice.call(document.querySelectorAll(
-            ".who, .intro, h2, .project, .friend, .links, .topbar, .download-row, footer"));
+            ".who, .intro, h2, .project, .friend, .links, .contrib, .topbar, .download-row, footer"));
         }
         sw.addEventListener("click", function (event) {
           if (bypass) return;
@@ -2508,5 +2640,183 @@
         }, true);
       })();
     </script>
+  
+    <script>
+      /* GitHubのコントリビューション。朝焼け色の草グラフ。
+         データは認証なしで読める公開APIから。取れなければ静かに消える。 */
+      (function () {
+        var section = document.getElementById("github");
+        var canvas = document.getElementById("contrib-canvas");
+        var tip = document.getElementById("contrib-tip");
+        if (!section || !canvas || !tip || !window.fetch) return;
+        var days = null;
+        var layout = null;
+        var hoverIndex = -1;
+        var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun",
+                      "Jul","Aug","Sep","Oct","Nov","Dec"];
+        function draw() {
+          if (!days) return;
+          var w = canvas.clientWidth;
+          if (!w) return;
+          var attr = document.documentElement.getAttribute("data-theme");
+          var dark = attr ? attr === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var first = new Date(days[0].date + "T00:00:00Z");
+          var offset = first.getUTCDay();
+          var cols = Math.ceil((days.length + offset) / 7);
+          var gutter = 30;   /* 曜日ラベル */
+          var top = 16;      /* 月ラベル */
+          var pitch = (w - gutter) / cols;
+          var gap = Math.max(1.5, pitch * 0.20);
+          var cell = pitch - gap;
+          var h = top + pitch * 7 - gap;
+          layout = { offset: offset, cols: cols, gutter: gutter, top: top,
+                     pitch: pitch, gap: gap, cell: cell, w: w, h: h };
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          canvas.style.height = h + "px";
+          var ctx = canvas.getContext("2d");
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+          /* 朝焼けの色。ヒーローの空（深紫→紫→ピンク→橙→黄色）を5段階に */
+          var colors = dark
+            ? ["#201e24", "#6f57a8", "#a85f96", "#e08a52", "#f5c84c"]
+            : ["#ede9ee", "#8f76c4", "#b95f9e", "#dd7a45", "#df9a16"];
+          var radius = Math.min(3, cell * 0.38);
+          for (var lv = 0; lv <= 4; lv++) {
+            ctx.fillStyle = colors[lv];
+            ctx.beginPath();
+            days.forEach(function (d, i) {
+              if (Math.max(0, Math.min(4, d.level | 0)) !== lv) return;
+              var idx = i + offset;
+              var x = gutter + Math.floor(idx / 7) * pitch;
+              var y = top + (idx % 7) * pitch;
+              if (ctx.roundRect) ctx.roundRect(x, y, cell, cell, radius);
+              else ctx.rect(x, y, cell, cell);
+            });
+            ctx.fill();
+          }
+          /* 触れているセルだけ、細い枠で示す */
+          if (hoverIndex >= 0 && hoverIndex < days.length) {
+            var hIdx = hoverIndex + offset;
+            var hx = gutter + Math.floor(hIdx / 7) * pitch;
+            var hy = top + (hIdx % 7) * pitch;
+            ctx.strokeStyle = dark ? "rgba(255,255,255,0.72)" : "rgba(60,50,40,0.62)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(hx - 0.5, hy - 0.5, cell + 1, cell + 1, radius + 0.5);
+            else ctx.rect(hx - 0.5, hy - 0.5, cell + 1, cell + 1);
+            ctx.stroke();
+          }
+          /* 月と曜日のラベル。本家同様、小さく薄く */
+          ctx.fillStyle = dark ? "rgba(255,255,255,0.42)" : "rgba(60,50,40,0.50)";
+          ctx.font = "10px Geist, -apple-system, sans-serif";
+          ctx.textBaseline = "top";
+          var seen = {};
+          days.forEach(function (d, i) {
+            var date = new Date(d.date + "T00:00:00Z");
+            var m = date.getUTCMonth();
+            if (date.getUTCDate() > 7 || seen[m]) return;
+            seen[m] = true;
+            var x = gutter + Math.floor((i + offset) / 7) * pitch;
+            if (x > w - 24) x = w - 24;
+            ctx.fillText(MONTHS[m], x, 2);
+          });
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "right";
+          var weekdays = [[1, "Mon"], [3, "Wed"], [5, "Fri"]];
+          weekdays.forEach(function (wd) {
+            ctx.fillText(wd[1], gutter - 8, top + wd[0] * pitch + cell / 2);
+          });
+          ctx.textAlign = "left";
+        }
+        function tipText(d) {
+          var date = new Date(d.date + "T00:00:00Z");
+          var count = Math.max(0, d.count | 0);
+          if (document.documentElement.getAttribute("lang") === "ja") {
+            return date.getUTCFullYear() + "年" + (date.getUTCMonth() + 1) + "月" +
+              date.getUTCDate() + "日 · " + count + "件";
+          }
+          var label = MONTHS[date.getUTCMonth()] + " " + date.getUTCDate() + ", " +
+            date.getUTCFullYear();
+          if (!count) return label + " · No contributions";
+          return label + " · " + count + (count === 1 ? " contribution" : " contributions");
+        }
+        function hideTip() {
+          if (hoverIndex === -1 && !tip.classList.contains("show")) return;
+          hoverIndex = -1;
+          tip.classList.remove("show");
+          draw();
+        }
+        function showTip(index) {
+          if (!days || !layout || index < 0 || index >= days.length) { hideTip(); return; }
+          var changed = index !== hoverIndex;
+          hoverIndex = index;
+          tip.textContent = tipText(days[index]);
+          var idx = index + layout.offset;
+          var rect = canvas.getBoundingClientRect();
+          var cx = rect.left + (layout.gutter + Math.floor(idx / 7) * layout.pitch +
+            layout.cell / 2) * rect.width / layout.w;
+          var cy = rect.top + (layout.top + (idx % 7) * layout.pitch) *
+            rect.height / layout.h;
+          tip.classList.add("show");
+          var half = tip.offsetWidth / 2;
+          var left = Math.max(half + 8, Math.min(window.innerWidth - half - 8, cx));
+          tip.style.left = left + "px";
+          tip.style.top = cy + "px";
+          if (changed) draw();
+        }
+        function pick(event) {
+          if (!days || !layout) return;
+          var rect = canvas.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var x = (event.clientX - rect.left) * layout.w / rect.width;
+          var y = (event.clientY - rect.top) * layout.h / rect.height;
+          var col = Math.floor((x - layout.gutter) / layout.pitch);
+          var row = Math.floor((y - layout.top) / layout.pitch);
+          if (col < 0 || col >= layout.cols || row < 0 || row > 6) { hideTip(); return; }
+          showTip(col * 7 + row - layout.offset);
+        }
+        canvas.addEventListener("pointermove", function (event) {
+          if (event.pointerType === "touch") return;
+          pick(event);
+        });
+        canvas.addEventListener("pointerdown", pick);
+        canvas.addEventListener("pointerleave", hideTip);
+        canvas.addEventListener("pointercancel", hideTip);
+        document.addEventListener("pointerdown", function (event) {
+          if (event.target !== canvas) hideTip();
+        });
+        window.addEventListener("scroll", hideTip, { passive: true });
+        canvas.parentElement.addEventListener("scroll", hideTip, { passive: true });
+        fetch("https://github-contributions-api.jogruber.de/v4/kbst0721?y=last")
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.contributions) || !data.contributions.length)
+              throw new Error("empty");
+            days = data.contributions;
+            section.classList.add("ready");
+            draw();
+            if (window.innerWidth <= 560) {
+              var scroller = canvas.parentElement;
+              scroller.scrollLeft = scroller.scrollWidth;
+            }
+          })
+          .catch(function () { section.classList.add("gone"); });
+        var resizeTimer = null;
+        window.addEventListener("resize", function () {
+          hideTip();
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(draw, 120);
+        });
+        new MutationObserver(function () {
+          draw();
+          if (hoverIndex >= 0) showTip(hoverIndex);
+        }).observe(document.documentElement,
+          { attributes: true, attributeFilter: ["data-theme", "lang"] });
+      })();
+    </script>
   </body>
+
 </html>

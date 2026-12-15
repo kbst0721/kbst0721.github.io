@@ -584,6 +584,40 @@
       .intro-ja { display: none; }
       html[lang="ja"] .intro-ja { display: block; }
       html[lang="ja"] .intro-en { display: none; }
+
+      /* ---- スマホ幅: トグルと重ならない余白、締めた間隔 ---- */
+      @media (max-width: 560px) {
+        .hero {
+          width: calc(100% - 40px);
+          height: clamp(168px, 52vw, 208px);
+          margin-top: calc(66px + env(safe-area-inset-top, 0px));
+          border-radius: 12px;
+        }
+        .topbar {
+          width: calc(100% - 40px);
+          margin-top: calc(66px + env(safe-area-inset-top, 0px));
+        }
+        .hero-wasabi, .hero-pigeon, .hero-dawn { margin-top: 16px; }
+        .wrap { padding: 28px 20px 52px; }
+        .intro { margin-top: 22px; }
+        .intro.prose { font-size: 15px; line-height: 1.75; }
+        html[lang="ja"] .intro.prose, html[lang="ja"] .intro p { line-height: 1.9; }
+        section { margin-top: 56px; }
+        h2 { margin-bottom: 20px; }
+        .projects { gap: 24px; }
+        .friends { gap: 20px; }
+        .links { gap: 16px 28px; }
+        .contrib {
+          overflow-x: auto;
+          overflow-y: hidden;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+        .contrib::-webkit-scrollbar { display: none; }
+        .contrib canvas { width: 560px; max-width: none; }
+        .contrib-cap { width: 560px; }
+        .footer-inner { width: calc(100% - 40px); }
+      }
     </style>
   
     <script>
