@@ -2108,30 +2108,44 @@
           return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
         }
         var journey = null;
+        /* 文字要素（言語切り替えと同じ範囲）。フロント通過で溶ける */
+        function textEls() {
+          return Array.prototype.slice.call(document.querySelectorAll(
+            ".who, .intro, h2, .project, .friend, .links, .topbar, .download-row, footer"))
+            .filter(function (el) { return !el.closest("[hidden]"); })
+            .map(function (el) {
+              var r = el.getBoundingClientRect();
+              return { el: el, y: vh ? (r.top + r.height / 2) / vh : 0.5 };
+            });
+        }
+        function clearTextFx() {
+          document.querySelectorAll(
+            ".who, .intro, h2, .project, .friend, .links, .topbar, .download-row, footer")
+            .forEach(function (el) { el.style.opacity = ""; el.style.transition = ""; });
+        }
         function frame(now) {
           if (!journey) return;
           var j = journey;
           var elapsed = now - j.start;
-          var DUR = 2150;
-          var p = clamp01(elapsed / 1400);
+          var DUR = 950;
+          var p = clamp01(elapsed / 850);
           var front = easeInOut(p) * 1.08 - 0.04; /* 境目の位置 0..1 */
-          if (!j.swapped && elapsed >= 1400) { apply(j.target); j.swapped = true; }
-          /* 切り替え後は、本体がふわっと現れる */
-          if (j.swapped) {
-            var rp = easeInOut(clamp01((elapsed - 1450) / 700));
-            document.querySelectorAll("#view-home, #view-pigeon, #view-dawn, #view-wasabi, .site-footer")
-              .forEach(function (v) {
-                v.style.opacity = rp;
-                v.style.transform = "translateY(" + ((1 - rp) * 8).toFixed(1) + "px)";
-                v.style.filter = rp < 1 ? "blur(" + ((1 - rp) * 2).toFixed(2) + "px)" : "";
-              });
+          /* テーマは開始時に適用済み。フロントが通過した場所から
+             即座に新しい色の文字が見える。文字は通過の瞬間だけ
+             . : に溶けるように薄くなり、すぐ戻る（待ちなし） */
+          if (j.texts) {
+            j.texts.forEach(function (t) {
+              var d = (front - t.y) / 0.055;
+              t.el.style.opacity = 1 - 0.88 * Math.exp(-d * d);
+            });
           }
-          var alpha = 1 - easeInOut(clamp01((elapsed - 1400) / 550));
+          var alpha = 1 - easeInOut(clamp01((elapsed - 800) / 150));
           ctx.clearRect(0, 0, vw, vh);
           ctx.globalAlpha = alpha;
-          /* 境目より上は新しい背景色 */
-          ctx.fillStyle = j.toDark ? "#161614" : "#f8f7f4";
-          ctx.fillRect(0, 0, vw, Math.max(0, front * vh));
+          /* 境目より下は旧背景色で覆う（下のDOMは既に新テーマ）。
+             境目が下りるにつれて新テーマが上から現れる */
+          ctx.fillStyle = j.toDark ? "#f8f7f4" : "#161614";
+          ctx.fillRect(0, Math.max(0, front * vh), vw, vh);
           ctx.font = "10px ui-monospace, Menlo, monospace";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -2140,8 +2154,9 @@
             var y = rows > 1 ? cy / (rows - 1) : 0.5;
             var dist = y - front;
             if (dist > 0.16) continue;
-            /* モノクロ。ダークへは白、ライトへは黒 */
-            var mono = warm ? 28 : 235;
+            /* モノクロ。境目より下（旧背景の上）は旧インク色、
+               上（新背景の上）は新インク色 */
+            var mono = dist > 0 ? (warm ? 235 : 28) : (warm ? 28 : 235);
             var rowA = clamp01(Math.exp(-Math.pow(dist / 0.07, 2)) + (dist < 0 ? 0.35 : 0));
             ctx.fillStyle = "rgba(" + mono + "," + mono + "," + mono + "," +
               (0.25 + rowA * 0.75).toFixed(3) + ")";
@@ -2155,6 +2170,8 @@
               /* 取得した画面の形に沿って崩れる */
               var cap = j.grid ? j.grid[cy * cols + cx] : 0;
               d *= 0.25 + cap * 0.95;
+              /* 文字のセルはフロント近傍で密に ..:.:.: になる */
+              if (cap > 0.5) d = Math.max(d, cap * Math.exp(-Math.pow((y - edge) / 0.09, 2)));
               if (y < edge) d = Math.max(d, cap * 0.3); /* 上は疎らに残る */
               var h = hash(cx * 5, cy * 11);
               if (h > d) continue;
@@ -2165,14 +2182,10 @@
           }
           ctx.globalAlpha = 1;
           if (elapsed >= DUR) {
-            if (!j.swapped) apply(j.target);
             journey = null;
             layer.classList.remove("active");
             root.classList.remove("water-covering");
-            document.querySelectorAll("#view-home, #view-pigeon, #view-dawn, #view-wasabi, .site-footer")
-              .forEach(function (v) {
-                v.style.opacity = ""; v.style.transform = ""; v.style.filter = "";
-              });
+            clearTextFx();
             return;
           }
           j.raf = requestAnimationFrame(frame);
@@ -2180,12 +2193,17 @@
         function startJourney(target) {
           journey = {
             target: target, toDark: target === "dark",
-            start: performance.now(), swapped: false, raf: 0
+            start: performance.now(), raf: 0
           };
           resize();
           journey.grid = captureDensity(cols, rows, CELL_W, CELL_H, vw, vh);
+          journey.texts = textEls();
+          journey.texts.forEach(function (t) { t.el.style.transition = "none"; });
           layer.classList.add("active");
           root.classList.add("water-covering");
+          /* 先にテーマを適用し、キャンバスが旧背景で下側を覆う。
+             フロント通過と同時に文字も新しい色で現れる */
+          apply(target);
           journey.raf = requestAnimationFrame(frame);
         }
         toggle.addEventListener("click", function () {
@@ -2197,6 +2215,7 @@
             journey = null;
             layer.classList.remove("active");
             root.classList.remove("water-covering");
+            clearTextFx();
             apply(target);
             return;
           }
