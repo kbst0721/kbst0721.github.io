@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-866 -983 1732 1966">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="-1000" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8FA3E8"/><stop offset="0.28" stop-color="#A9A8F0"/>
+      <stop offset="0.52" stop-color="#CDB4F2"/><stop offset="0.72" stop-color="#F2B8D0"/>
+      <stop offset="0.88" stop-color="#FFC9B0"/><stop offset="1" stop-color="#FFE3C2"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF8D6"/><stop offset="0.25" stop-color="#FFED9E"/>
+      <stop offset="0.5" stop-color="#FFD194"/><stop offset="0.75" stop-color="#FFB08A"/>
+      <stop offset="1" stop-color="#FF9D8A"/>
+    </linearGradient>
+    <clipPath id="hex"><polygon points="0,-983 866,-491 866,491 0,983 -866,491 -866,-491"/></clipPath>
+  </defs>
+  <polygon points="0,-983 866,-491 866,491 0,983 -866,491 -866,-491" fill="url(#sky)"/>
+  <g clip-path="url(#hex)"><circle cx="0" cy="1000" r="1000" fill="url(#sun)"/></g>
+</svg>
